@@ -1,0 +1,70 @@
+{
+  "schema": "openrunners-catalog/v1",
+  "updated": "2026-11-10",
+  "projects": [
+    {
+      "name": "GitHub Actions runner",
+      "repo": "actions/runner",
+      "url": "https://github.com/actions/runner",
+      "license": "MIT",
+      "kind": "Runner program",
+      "summary": "The program a self-hosted GitHub Actions job runs in. One process, one job, on a machine you control."
+    },
+    {
+      "name": "GitHub Actions runner images",
+      "repo": "actions/runner-images",
+      "url": "https://github.com/actions/runner-images",
+      "license": "MIT",
+      "kind": "Runner program",
+      "summary": "The image definitions GitHub uses for its hosted runners. Many self-hosted images start from these."
+    },
+    {
+      "name": "Actions Runner Controller",
+      "repo": "actions/actions-runner-controller",
+      "url": "https://github.com/actions/actions-runner-controller",
+      "license": "Apache-2.0",
+      "kind": "Orchestrators",
+      "summary": "Runs the GitHub Actions runner on Kubernetes and scales the pool with workflow demand."
+    },
+    {
+      "name": "GARM",
+      "repo": "cloudbase/garm",
+      "url": "https://github.com/cloudbase/garm",
+      "license": "Apache-2.0",
+      "kind": "Orchestrators",
+      "summary": "Creates and deletes runners on several clouds, for GitHub Actions and for Gitea."
+    },
+    {
+      "name": "RunsOn",
+      "repo": "runs-on/runs-on",
+      "url": "https://github.com/runs-on/runs-on",
+      "license": "MIT",
+      "kind": "Orchestrators",
+      "summary": "The RunsOn stack for runners in your own AWS account. The AWS bill and the licence are separate; the hosted price comparison is on the benchmark."
+    },
+    {
+      "name": "Docker GitHub Actions runner",
+      "repo": "myoung34/docker-github-actions-runner",
+      "url": "https://github.com/myoung34/docker-github-actions-runner",
+      "license": "GPL-3.0",
+      "kind": "Containers and local runs",
+      "summary": "A container image that registers a runner and runs jobs, including Docker-in-Docker."
+    },
+    {
+      "name": "act",
+      "repo": "nektos/act",
+      "url": "https://github.com/nektos/act",
+      "license": "MIT",
+      "kind": "Containers and local runs",
+      "summary": "Runs a workflow on your machine with Docker, so you can debug it. It is not a hosted runner."
+    },
+    {
+      "name": "act runner images",
+      "repo": "catthehacker/docker_images",
+      "url": "https://github.com/catthehacker/docker_images",
+      "license": "MIT",
+      "kind": "Containers and local runs",
+      "summary": "The larger images act uses when a job needs more of the toolset a GitHub-hosted runner has."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "openrunners-projects/v1",
+  "updated": "2026-11-10",
+  "note": "These repositories were named in a public GitHub Actions workflow hunt on 2026-10-26: busy projects with heavy CI. Star counts are from the GitHub API on 2026-11-10 and will change.",
+  "projects": [
+    {
+      "name": "Mattermost",
+      "repo": "mattermost/mattermost",
+      "url": "https://github.com/mattermost/mattermost",
+      "stars": 39572,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "Open-source team chat. Named in the 2026-10-26 workflow hunt."
+    },
+    {
+      "name": "Tabby",
+      "repo": "TabbyML/tabby",
+      "url": "https://github.com/TabbyML/tabby",
+      "stars": 33933,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "Self-hosted coding assistant. Named in the 2026-10-26 workflow hunt."
+    },
+    {
+      "name": "Temporal",
+      "repo": "temporalio/temporal",
+      "url": "https://github.com/temporalio/temporal",
+      "stars": 24309,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "Workflow engine. Named in the 2026-10-26 workflow hunt."
+    },
+    {
+      "name": "React Email",
+      "repo": "resend/react-email",
+      "url": "https://github.com/resend/react-email",
+      "stars": 19922,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "React components for email. Named in the 2026-10-26 workflow hunt."
+    },
+    {
+      "name": "Windmill",
+      "repo": "windmill-labs/windmill",
+      "url": "https://github.com/windmill-labs/windmill",
+      "stars": 18508,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "Workflow and script automation. Named in the 2026-10-26 workflow hunt."
+    },
+    {
+      "name": "Weaviate",
+      "repo": "weaviate/weaviate",
+      "url": "https://github.com/weaviate/weaviate",
+      "stars": 16944,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "Vector database. Named in the 2026-10-26 workflow hunt."
+    },
+    {
+      "name": "Hatchet",
+      "repo": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "stars": 8262,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "Background task queue. Named in the 2026-10-26 workflow hunt."
+    },
+    {
+      "name": "GraphCommerce",
+      "repo": "graphcommerce-org/graphcommerce",
+      "url": "https://github.com/graphcommerce-org/graphcommerce",
+      "stars": 362,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "React storefront. Named in the 2026-10-26 workflow hunt."
+    },
+    {
+      "name": "ZetaChain node",
+      "repo": "zeta-chain/node",
+      "url": "https://github.com/zeta-chain/node",
+      "stars": 202,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "Blockchain node. Named in the 2026-10-26 workflow hunt."
+    },
+    {
+      "name": "Espresso Network",
+      "repo": "EspressoSystems/espresso-network",
+      "url": "https://github.com/EspressoSystems/espresso-network",
+      "stars": 194,
+      "stars_checked": "2026-11-10",
+      "on_sengi": false,
+      "summary": "Confirmation layer. Named in the 2026-10-26 workflow hunt."
+    }
+  ]
+}

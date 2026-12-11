@@ -1,0 +1,27 @@
+name: sync
+on:
+  schedule:
+    - cron: "40 7 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the published data files
+        run: |
+          for f in benchmark.json benchmark.csv projects.json catalog.json changelog.json; do
+            curl -fsSL --retry 3 "https://openrunners.io/data/$f" -o "data/$f.new"
+            mv "data/$f.new" "data/$f"
+          done
+          python3 -c "import json; [json.load(open(f'data/{f}')) for f in ('benchmark.json','projects.json','catalog.json','changelog.json')]"
+      - name: Commit when anything changed
+        run: |
+          git diff --quiet && exit 0
+          git config user.name "openrunners-data"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Data as published on openrunners.io, $(date -u +%Y-%m-%d)"
+          git push

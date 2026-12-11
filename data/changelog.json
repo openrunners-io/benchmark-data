@@ -1,0 +1,266 @@
+{
+  "schema": "openrunners-changelog/v1",
+  "kinds": {
+    "run": "A measured run was made and published.",
+    "correction": "A price or fact was corrected, or a vendor asked for a re-run.",
+    "site": "A change to the site, its data files or its method."
+  },
+  "entries": [
+    {
+      "id": "price-reread",
+      "date": "2026-12-11",
+      "kind": "site",
+      "summary": "Prices re-read on 11 December 2026: 13 of 15 confirmed against the vendor's own published price. A price that could not be confirmed keeps its earlier read date.",
+      "links": [
+        {
+          "label": "Runner pricing",
+          "url": "/github-actions-runner-pricing/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "run",
+      "summary": "Run of 7 December 2026 (20261207T1815): 6 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, every run passed. Sengi was dispatched from a standard paid account in the second repository, in the same rounds as the other options. Not measured this run: depot (its trial on our account has ended and its jobs do not run), warpbuild, aws-on-demand and aws-spot (as before). Median queued to running, t3code-test-server: sengi-basic 10 s; ubicloud 14 to 17 s; sengi-premium 9 to 10 s; blacksmith 6 to 8 s; namespace 10 to 16 s; github 2 s. Median cost per job, t3code-test-server: sengi-basic 2/4/8 vCPU $0.004/$0.006/$0.012; ubicloud 2/4/8 vCPU $0.005/$0.0075/$0.015; sengi-premium 2/4/8 vCPU $0.009/$0.018/$0.036; blacksmith 2/4/8 vCPU $0.012/$0.032/$0.048; namespace 2/4/8 vCPU $0.015/$0.03/$0.036; github 2 vCPU $0.03.",
+      "links": [
+        {
+          "label": "Raw runs",
+          "url": "/data/runs-20261207T1815.jsonl"
+        },
+        {
+          "label": "Benchmark data",
+          "url": "/data/benchmark.json"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "kind": "site",
+      "summary": "Added a RunsOn pricing page: the yearly license by plan, the AWS spot rate per minute at 2, 4 and 8 vCPU as RunsOn publishes it, and the minutes a month at which it costs less than each hosted runner. RunsOn is not measured; every RunsOn figure is its own, read on 7 December 2026.",
+      "links": [
+        {
+          "label": "RunsOn pricing",
+          "url": "/runson-pricing/"
+        },
+        {
+          "label": "RunsOn's pricing page",
+          "url": "https://runs-on.com/pricing/"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "run",
+      "summary": "Run of 23 November 2026: 6 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, every run passed. Sengi was measured again from a standard paid account (run 20261123T2223), after its 19 November figures were found to come from an account Sengi schedules behind its customers; the other options ran the same evening (run 20261123T2256). Not measured this run: depot (its trial on our account had ended and its jobs did not run; its 19 November figures stay in that day's run file), warpbuild, aws-on-demand and aws-spot (as before). On Ubicloud, the setup and cache download steps took about four minutes of each job in this run. Median queued to running: sengi-basic 10 to 11 s and sengi-premium 10 to 11 s at 2/4/8 vCPU; github 2 s; blacksmith 6 to 7 s; namespace 10 to 11 s; ubicloud 14 to 17 s. Median cost per job, t3code-test-server: github 2 vCPU $0.036; sengi-basic 2/4/8 vCPU $0.004/$0.006/$0.012; sengi-premium 2/4/8 vCPU $0.009/$0.018/$0.036; ubicloud 2/4/8 vCPU $0.01125/$0.02/$0.04; blacksmith 2/4/8 vCPU $0.016/$0.024/$0.048; namespace 2/4/8 vCPU $0.012/$0.024/$0.036. Ranking rule: when two options tie on both cost and median queue, the shorter median job time now decides; before, the rule did not cover that case.",
+      "links": [
+        {
+          "label": "Raw runs, Sengi",
+          "url": "/data/runs-20261123T2223.jsonl"
+        },
+        {
+          "label": "Raw runs, other options",
+          "url": "/data/runs-20261123T2256.jsonl"
+        },
+        {
+          "label": "Benchmark data",
+          "url": "/data/benchmark.json"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "correction",
+      "summary": "Sengi's queued-to-running times, and its runs that never started, are withdrawn from the 19 November 2026 run. Those jobs were dispatched from an account that Sengi schedules behind its customers' jobs, so they do not show what a customer account gets. Sengi's job time, billed minutes and cost per job are unchanged, and the raw rows stay in the run file. Sengi will be measured again from a standard paid account.",
+      "links": [
+        {
+          "label": "Benchmark method",
+          "url": "/benchmark/#method"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "correction",
+      "summary": "compiler.dev's price was corrected to $0.003, $0.006 and $0.012 a minute at 2, 4 and 8 vCPU, as its pricing page lists today. It had been $0.002, $0.004 and $0.008; organizations created before 4 November 2026 keep those.",
+      "links": [
+        {
+          "label": "compiler.dev pricing",
+          "url": "https://compiler.dev/pricing"
+        },
+        {
+          "label": "Runner pricing",
+          "url": "/github-actions-runner-pricing/"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "correction",
+      "summary": "Hetzner's price was changed to its lowest-priced location, Helsinki: €0.0593, €0.1178 and €0.1891 an hour for CCX13, CCX23 and CCX33, the hourly price its page prints. It had been the German rate (€0.0697, €0.1386 and €0.2227), which is now higher than Helsinki's. The self-hosted cost page also showed these euro prices with a dollar sign; they are now converted.",
+      "links": [
+        {
+          "label": "Hetzner Cloud prices",
+          "url": "https://www.hetzner.com/cloud/general-purpose"
+        },
+        {
+          "label": "Self-hosted runner cost",
+          "url": "/self-hosted-github-actions-runner-cost/"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "site",
+      "summary": "Added pricing pages for Blacksmith, Depot, Namespace and WarpBuild with every runner size, plan fees, add-on prices and runs-on labels, read from each vendor's own pages on 23 November 2026.",
+      "links": [
+        {
+          "label": "Blacksmith pricing",
+          "url": "/blacksmith-pricing/"
+        },
+        {
+          "label": "Depot pricing",
+          "url": "/depot-pricing/"
+        },
+        {
+          "label": "Namespace pricing",
+          "url": "/namespace-pricing/"
+        },
+        {
+          "label": "WarpBuild pricing",
+          "url": "/warpbuild-pricing/"
+        },
+        {
+          "label": "Vendor pricing data",
+          "url": "/data/vendor-pricing.json"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "site",
+      "summary": "The pricing page now says when prices were last read, lists the source and read date of every price, and has a cost calculator for 3,000, 20,000 and 100,000 minutes a month or a number you type.",
+      "links": [
+        {
+          "label": "Runner pricing",
+          "url": "/github-actions-runner-pricing/"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "site",
+      "summary": "Each vendor named in a table or list now gets one link, through a redirect at /go/ that counts the click by day, vendor and page and stores no IP address, cookie or user agent.",
+      "links": [
+        {
+          "label": "Benchmark",
+          "url": "/benchmark/"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "kind": "run",
+      "summary": "Monthly full run 20261119T1811: 7 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, depot, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, published as measured. Not measured this run: aws-on-demand (no AWS account yet), aws-spot (no AWS account yet), warpbuild (WarpBuild disabled every runner label on our account on 2026-11-18 (dashboard shows all 49 labels Disabled, no reason); back in once its support re-enables them and a probe passes). Median cost per job, t3code-test-server: github 2 vCPU $0.03; sengi-basic 2/4/8 vCPU $0.007/$0.01/$0.016; sengi-premium 2/4/8 vCPU $0.012/$0.018/$0.036; ubicloud 2/4/8 vCPU $0.005/$0.01/$0.015; blacksmith 2/4/8 vCPU $0.016/$0.024/$0.048; depot 2/4/8 vCPU $0.0151/$0.0372/$0.0752; namespace 2/4/8 vCPU $0.012/$0.024/$0.048.",
+      "links": [
+        {
+          "label": "Raw runs",
+          "url": "/data/runs-20261119T1811.jsonl"
+        },
+        {
+          "label": "Benchmark data",
+          "url": "/data/benchmark.json"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "kind": "site",
+      "summary": "Added guides to the alternatives for Blacksmith, Depot, Namespace and WarpBuild: prices at matched sizes, plans and add-ons, per-second billing worked through, and when each provider is still the better fit. Vendor pricing pages checked 17 November 2026.",
+      "links": [
+        {
+          "label": "Guides",
+          "url": "/guides/"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "kind": "site",
+      "summary": "Added the evaluations page (how a vendor is measured, and how to ask for a re-run or a correction) and this changelog. Added a Markdown copy of each page, a sitemap with last-modified dates, a schema.org Dataset description of the benchmark data, and a Last measured date on every measured table.",
+      "links": [
+        {
+          "label": "Evaluations",
+          "url": "/evaluations/"
+        },
+        {
+          "label": "Changelog JSON",
+          "url": "/data/changelog.json"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "kind": "run",
+      "summary": "Measured Ubicloud standard runners (premium routing off) at 2, 4 and 8 vCPU on the same two jobs, starting 15:23 UTC, about ten hours after the GitHub and Sengi rounds. 32 runs including two GitHub warmup runs. Published in the measured ranking with the raw runs.",
+      "links": [
+        {
+          "label": "Raw runs",
+          "url": "/data/runs-20261111T1523.jsonl"
+        },
+        {
+          "label": "Measured ranking",
+          "url": "/best-github-actions-runners/"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "kind": "run",
+      "summary": "Measured GitHub-hosted (2 vCPU), Sengi Basic and Sengi Premium (2, 4 and 8 vCPU) on two jobs, a server test shard and a typecheck, starting 05:38 UTC. Five scored runs each. 72 runs including two GitHub warmup runs, which are left out of the medians. Published in the measured ranking with the raw runs.",
+      "links": [
+        {
+          "label": "Raw runs",
+          "url": "/data/runs-20261111T0538.jsonl"
+        },
+        {
+          "label": "Measured ranking",
+          "url": "/best-github-actions-runners/"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "kind": "site",
+      "summary": "Published the open-source runner catalog, the open-source project sweep with a listing request form, and the cheapest hosted runner answer. Dropped the GitHub self-hosted fee column. As of 10 November 2026, GitHub had postponed that charge.",
+      "links": [
+        {
+          "label": "Catalog",
+          "url": "/catalog/"
+        },
+        {
+          "label": "Projects",
+          "url": "/projects/"
+        },
+        {
+          "label": "Best runner",
+          "url": "/best/"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "kind": "site",
+      "summary": "Published the benchmark at list prices, the quick start and the waitlist.",
+      "links": [
+        {
+          "label": "Benchmark",
+          "url": "/benchmark/"
+        },
+        {
+          "label": "Quick start",
+          "url": "/quickstart/"
+        }
+      ]
+    }
+  ]
+}

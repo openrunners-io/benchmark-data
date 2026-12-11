@@ -1,0 +1,1214 @@
+{
+  "schema": "openrunners-benchmark/v1",
+  "status": "list_prices",
+  "updated": "2026-12-07",
+  "reference_job_minutes": 10,
+  "fx": {
+    "EUR_USD": 1.1165,
+    "source": "ECB euro reference rate",
+    "date": "2026-11-06",
+    "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+  },
+  "options": [
+    {
+      "id": "github",
+      "name": "GitHub-hosted",
+      "tier": "Linux x64 (ubuntu-latest and larger runners)",
+      "availability": "available",
+      "billing": {
+        "rule": "Per minute, each job rounded up to a whole minute",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.006,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 291,
+            "median_queue_seconds": 2,
+            "median_billed_minutes": 5,
+            "median_cost_usd": 0.03
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 68,
+              "median_queue_seconds": 2,
+              "median_billed_minutes": 2,
+              "median_cost_usd": 0.012
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 291,
+              "median_queue_seconds": 2,
+              "median_billed_minutes": 5,
+              "median_cost_usd": 0.03
+            }
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.012,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.022,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "measured"
+    },
+    {
+      "id": "sengi-basic",
+      "name": "Sengi Basic",
+      "tier": "sengi-basic-N-ubuntu-2404",
+      "availability": "available",
+      "billing": {
+        "rule": "Per minute, each job rounded up once; boot and teardown unbilled",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://sengi.run/",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.001,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 182,
+            "median_queue_seconds": 10,
+            "median_billed_minutes": 4,
+            "median_cost_usd": 0.004
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 45,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.001
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 182,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 4,
+              "median_cost_usd": 0.004
+            }
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.002,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 159,
+            "median_queue_seconds": 10,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.006
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 37,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.002
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 159,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.006
+            }
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 153,
+            "median_queue_seconds": 10,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.012
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 32,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.004
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 153,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.012
+            }
+          }
+        }
+      },
+      "measured_status": "measured"
+    },
+    {
+      "id": "sengi-premium",
+      "name": "Sengi Premium",
+      "tier": "sengi-premium-N-ubuntu-2404",
+      "availability": "available",
+      "billing": {
+        "rule": "Per minute, each job rounded up once; boot and teardown unbilled",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://sengi.run/",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.003,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 158,
+            "median_queue_seconds": 9,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.009
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 31,
+              "median_queue_seconds": 9,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.003
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 158,
+              "median_queue_seconds": 9,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.009
+            }
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.006,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 161,
+            "median_queue_seconds": 9,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.018
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 29,
+              "median_queue_seconds": 9,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.006
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 161,
+              "median_queue_seconds": 9,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.018
+            }
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.012,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 144,
+            "median_queue_seconds": 10,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.036
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 30,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.012
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 144,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.036
+            }
+          }
+        }
+      },
+      "measured_status": "measured"
+    },
+    {
+      "id": "ubicloud",
+      "name": "Ubicloud",
+      "tier": "ubicloud-standard-N, Linux x64",
+      "availability": "available",
+      "billing": {
+        "rule": "Billed per minute. $2.50 a month of free credit.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://www.ubicloud.com/docs/about/pricing",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.00125,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 198,
+            "median_queue_seconds": 17,
+            "median_billed_minutes": 4,
+            "median_cost_usd": 0.005
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 48,
+              "median_queue_seconds": 17,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.00125
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 198,
+              "median_queue_seconds": 17,
+              "median_billed_minutes": 4,
+              "median_cost_usd": 0.005
+            }
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.0025,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 168,
+            "median_queue_seconds": 14,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.0075
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 45,
+              "median_queue_seconds": 15,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.0025
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 168,
+              "median_queue_seconds": 14,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.0075
+            }
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.005,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 166,
+            "median_queue_seconds": 16,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.015
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 36,
+              "median_queue_seconds": 15,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.005
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 166,
+              "median_queue_seconds": 16,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.015
+            }
+          }
+        }
+      },
+      "measured_status": "measured"
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith",
+      "tier": "Ubuntu x64",
+      "availability": "available",
+      "billing": {
+        "rule": "Per minute. 3,000 free minutes a month.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://www.blacksmith.sh/pricing",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 179,
+            "median_queue_seconds": 8,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.012
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 41,
+              "median_queue_seconds": 8,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.004
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 179,
+              "median_queue_seconds": 8,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.012
+            }
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.008,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 195,
+            "median_queue_seconds": 7,
+            "median_billed_minutes": 4,
+            "median_cost_usd": 0.032
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 35,
+              "median_queue_seconds": 6,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.008
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 195,
+              "median_queue_seconds": 7,
+              "median_billed_minutes": 4,
+              "median_cost_usd": 0.032
+            }
+          },
+          "price_inferred": true
+        },
+        "8": {
+          "price": {
+            "amount": 0.016,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 159,
+            "median_queue_seconds": 6,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.048
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 28,
+              "median_queue_seconds": 6,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.016
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 159,
+              "median_queue_seconds": 6,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.048
+            }
+          },
+          "price_inferred": true
+        }
+      },
+      "measured_status": "measured"
+    },
+    {
+      "id": "warpbuild",
+      "name": "WarpBuild",
+      "tier": "Cloud runners, Linux x64",
+      "availability": "available",
+      "billing": {
+        "rule": "Per minute. The pricing page does not say how a partial minute is rounded.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://www.warpbuild.com/pricing",
+      "checked": "2026-12-07",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.008,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.016,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "awaiting measurement"
+    },
+    {
+      "id": "namespace",
+      "name": "Namespace",
+      "tier": "Pay as you go",
+      "availability": "available",
+      "billing": {
+        "rule": "One-minute minimum, then the next 15 seconds round down.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://namespace.so/pricing",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.006,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 270,
+            "median_queue_seconds": 15,
+            "median_billed_minutes": 5,
+            "median_cost_usd": 0.015
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 58,
+              "median_queue_seconds": 12,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.003
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 270,
+              "median_queue_seconds": 15,
+              "median_billed_minutes": 5,
+              "median_cost_usd": 0.015
+            }
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.012,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 266,
+            "median_queue_seconds": 16,
+            "median_billed_minutes": 5,
+            "median_cost_usd": 0.03
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 55,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.006
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 266,
+              "median_queue_seconds": 16,
+              "median_billed_minutes": 5,
+              "median_cost_usd": 0.03
+            }
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.024,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 162,
+            "median_queue_seconds": 10,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.036
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 50,
+              "median_queue_seconds": 11,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.012
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 162,
+              "median_queue_seconds": 10,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.036
+            }
+          }
+        }
+      },
+      "measured_status": "measured"
+    },
+    {
+      "id": "depot",
+      "name": "Depot",
+      "tier": "GitHub Actions runners",
+      "availability": "available",
+      "billing": {
+        "rule": "Billed per minute, tracked per second, no one-minute minimum. Developer plan is $20 a month with 2,000 minutes.",
+        "increment_seconds": 1,
+        "minimum_seconds": 1,
+        "boot_billed": false
+      },
+      "source": "https://depot.dev/docs/github-actions/runner-types",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.006,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.012,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.024,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "awaiting measurement"
+    },
+    {
+      "id": "latchkey",
+      "name": "Latchkey",
+      "tier": "Linux runners",
+      "availability": "available",
+      "billing": {
+        "rule": "Per minute, rounded up per job. Plans start at $5 a month.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://latchkey.dev/pricing",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.0025,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.005,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.01,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "awaiting measurement"
+    },
+    {
+      "id": "compiler",
+      "name": "compiler.dev",
+      "tier": "Linux runners",
+      "availability": "available",
+      "billing": {
+        "rule": "Per minute, from prepaid credit. Organizations created before 4 November 2026 keep their earlier prices.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://compiler.dev/pricing",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.003,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.006,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.012,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "awaiting measurement"
+    },
+    {
+      "id": "starsling",
+      "name": "StarSling",
+      "tier": "CPU runners",
+      "availability": "available",
+      "billing": {
+        "rule": "Per minute.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://starsling.dev/pricing",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.008,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.016,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "awaiting measurement"
+    },
+    {
+      "id": "avrea",
+      "name": "Avrea",
+      "tier": "Linux x64",
+      "availability": "available",
+      "billing": {
+        "rule": "Per minute. 3,000 free minutes a month at 2 vCPU.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://avrea.com/pricing",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.008,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.016,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "awaiting measurement"
+    },
+    {
+      "id": "aws-on-demand",
+      "name": "AWS EC2 on-demand",
+      "tier": "m7i.large / xlarge / 2xlarge, us-east-1, Linux (AWS price list, 2026-11-07)",
+      "availability": "available",
+      "billing": {
+        "rule": "Per second, 60 s minimum; boot is billed; disk and public IPv4 extra",
+        "increment_seconds": 1,
+        "minimum_seconds": 60,
+        "boot_billed": true
+      },
+      "source": "https://aws.amazon.com/ec2/pricing/on-demand/",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.1008,
+            "currency": "USD",
+            "per": "hour"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.2016,
+            "currency": "USD",
+            "per": "hour"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.4032,
+            "currency": "USD",
+            "per": "hour"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "awaiting measurement"
+    },
+    {
+      "id": "aws-spot",
+      "name": "AWS EC2 spot",
+      "tier": "m7i.large / xlarge / 2xlarge, us-east-1, Linux; spot price snapshot 2026-11-07, moves hourly",
+      "availability": "available, can be interrupted",
+      "billing": {
+        "rule": "Per second, 60 s minimum, at the spot price; boot is billed; disk and public IPv4 extra",
+        "increment_seconds": 1,
+        "minimum_seconds": 60,
+        "boot_billed": true
+      },
+      "source": "https://aws.amazon.com/ec2/spot/pricing/",
+      "checked": "2026-11-07",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.0449,
+            "currency": "USD",
+            "per": "hour"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.0897,
+            "currency": "USD",
+            "per": "hour"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.1774,
+            "currency": "USD",
+            "per": "hour"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "awaiting measurement"
+    },
+    {
+      "id": "hetzner",
+      "name": "Hetzner Cloud",
+      "tier": "CCX13 / CCX23 / CCX33 dedicated vCPU, Helsinki (lowest-priced location)",
+      "availability": "available",
+      "billing": {
+        "rule": "Per started hour, capped at the monthly price; one server per job pays a full hour",
+        "increment_seconds": 3600,
+        "minimum_seconds": 3600,
+        "boot_billed": true
+      },
+      "source": "https://www.hetzner.com/cloud/general-purpose",
+      "checked": "2026-12-11",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.0593,
+            "currency": "EUR",
+            "per": "hour"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.1178,
+            "currency": "EUR",
+            "per": "hour"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.1891,
+            "currency": "EUR",
+            "per": "hour"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      },
+      "measured_status": "awaiting measurement"
+    }
+  ],
+  "measured_job": "t3code-test-server",
+  "runs": [
+    {
+      "file": "runs-20261207T1815.jsonl",
+      "tag": "20261207T1815",
+      "date": "2026-12-07",
+      "options": [
+        "blacksmith",
+        "github",
+        "namespace",
+        "sengi-basic",
+        "sengi-premium",
+        "ubicloud"
+      ]
+    }
+  ],
+  "runs_note": "Only GitHub-hosted has warmup rows (warmup: true); they are left out of the medians. Every other run is counted, first runs included.",
+  "medians_note": "Medians (median_wall_seconds, median_queue_seconds, median_billed_minutes, median_cost_usd) are of the runs that started and finished. A run that never started (infra_failures) has no time and is not in them; samples counts every scored run, and runs_in_medians in the CSV is samples minus infra_failures. An option with any infrastructure failure at a size ranks below options with none.",
+  "run_note": "Sengi's rows are dispatched from a standard paid Sengi account, in a second repository that holds the same two jobs at the same commits. The other options run from the first repository, in the same rounds. Depot is not measured: its trial on our account has ended and its jobs do not run. Its earlier figures stay in the earlier run file, linked from the changelog."
+}
