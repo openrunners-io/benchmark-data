@@ -19,6 +19,41 @@
       ]
     },
     {
+      "date": "2026-12-18",
+      "kind": "site",
+      "summary": "Each vendor's web address now shows beside its name in every table and list. Page titles and descriptions take their month and the lowest listed rate from the price data, and each page states its publisher and the day it last changed.",
+      "links": [
+        {
+          "label": "Runner pricing",
+          "url": "/github-actions-runner-pricing/"
+        },
+        {
+          "label": "Cheapest runners",
+          "url": "/best/"
+        },
+        {
+          "label": "Blacksmith alternatives",
+          "url": "/blacksmith-alternatives/"
+        },
+        {
+          "label": "Depot alternatives",
+          "url": "/depot-alternatives/"
+        },
+        {
+          "label": "Namespace alternatives",
+          "url": "/namespace-alternatives/"
+        },
+        {
+          "label": "WarpBuild alternatives",
+          "url": "/warpbuild-alternatives/"
+        },
+        {
+          "label": "Blacksmith vs Depot vs Namespace",
+          "url": "/blacksmith-vs-depot-vs-namespace/"
+        }
+      ]
+    },
+    {
       "date": "2026-12-07",
       "kind": "run",
       "summary": "Run of 7 December 2026 (20261207T1815): 6 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, every run passed. Sengi was dispatched from a standard paid account in the second repository, in the same rounds as the other options. Not measured this run: depot (its trial on our account has ended and its jobs do not run), warpbuild, aws-on-demand and aws-spot (as before). Median queued to running, t3code-test-server: sengi-basic 10 s; ubicloud 14 to 17 s; sengi-premium 9 to 10 s; blacksmith 6 to 8 s; namespace 10 to 16 s; github 2 s. Median cost per job, t3code-test-server: sengi-basic 2/4/8 vCPU $0.004/$0.006/$0.012; ubicloud 2/4/8 vCPU $0.005/$0.0075/$0.015; sengi-premium 2/4/8 vCPU $0.009/$0.018/$0.036; blacksmith 2/4/8 vCPU $0.012/$0.032/$0.048; namespace 2/4/8 vCPU $0.015/$0.03/$0.036; github 2 vCPU $0.03.",
