@@ -22,7 +22,7 @@
         "boot_billed": false
       },
       "source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -349,7 +349,7 @@
         "boot_billed": false
       },
       "source": "https://www.ubicloud.com/docs/about/pricing",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -474,7 +474,7 @@
         "boot_billed": false
       },
       "source": "https://www.blacksmith.sh/pricing",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -654,7 +654,7 @@
         "boot_billed": false
       },
       "source": "https://namespace.so/pricing",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -779,7 +779,7 @@
         "boot_billed": false
       },
       "source": "https://depot.dev/docs/github-actions/runner-types",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -832,7 +832,7 @@
         "boot_billed": false
       },
       "source": "https://latchkey.dev/pricing",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -885,7 +885,7 @@
         "boot_billed": false
       },
       "source": "https://compiler.dev/pricing",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -938,7 +938,7 @@
         "boot_billed": false
       },
       "source": "https://starsling.dev/pricing",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -991,7 +991,7 @@
         "boot_billed": false
       },
       "source": "https://avrea.com/pricing",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -1044,7 +1044,7 @@
         "boot_billed": true
       },
       "source": "https://aws.amazon.com/ec2/pricing/on-demand/",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
@@ -1150,7 +1150,7 @@
         "boot_billed": true
       },
       "source": "https://www.hetzner.com/cloud/general-purpose",
-      "checked": "2026-12-19",
+      "checked": "2026-12-20",
       "shapes": {
         "2": {
           "price": {
