@@ -16,13 +16,97 @@
       "tier": "Linux x64 (ubuntu-latest and larger runners)",
       "availability": "available",
       "billing": {
-        "rule": "Per minute, each job rounded up to a whole minute",
+        "rule": "Per minute, each job rounded up to a whole minute. The 4 and 8 vCPU sizes need the Team plan, $4 a user a month.",
         "increment_seconds": 60,
         "minimum_seconds": 60,
         "boot_billed": false
       },
       "source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
+      "measured_status": "measured",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "plans": [
+          {
+            "name": "Free plan",
+            "usd": 0,
+            "included_usd": 12,
+            "sizes": [
+              "2"
+            ]
+          },
+          {
+            "name": "Team plan",
+            "usd": 4,
+            "included_usd": 18,
+            "seats": 1,
+            "extra_seat_usd": 4
+          }
+        ],
+        "terms": "Lower of GitHub's Free plan, with $12 of compute a month, and Team, at $4 a user with $18. The 4 and 8 vCPU sizes need Team",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+            "quote": "GitHub rounds the minutes and partial minutes each job uses up to the nearest whole minute.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+            "quote": "GitHub Free 500 MB $12 USD",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+            "quote": "Larger runners are only billed at the per-minute rate for the amount of time workflows are executed on them.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+            "quote": "GitHub Team 2 GB $18 USD",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+            "quote": "Where larger runners are available, their cost can draw from the included compute usage for billing accounts on GitHub Team and GitHub Enterprise Cloud.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+            "quote": "Larger runners are only available for organizations and enterprises using the GitHub Team or GitHub Enterprise Cloud plans.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://github.com/pricing",
+            "quote": "Team $4 per user/month",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
@@ -84,8 +168,7 @@
             "t3code-test-server": null
           }
         }
-      },
-      "measured_status": "measured"
+      }
     },
     {
       "id": "sengi-basic",
@@ -93,13 +176,42 @@
       "tier": "sengi-basic-N-ubuntu-2404",
       "availability": "available",
       "billing": {
-        "rule": "Per minute, each job rounded up once; boot and teardown unbilled",
+        "rule": "Per minute, each job rounded up once; boot and teardown unbilled. 3,000 free credits a month, shared with Premium: 3,000 minutes at 2 vCPU.",
         "increment_seconds": 60,
         "minimum_seconds": 60,
         "boot_billed": false
       },
       "source": "https://sengi.run/",
       "checked": "2026-12-15",
+      "measured_status": "measured",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "free_minutes": 3000,
+        "terms": "3,000 free minutes a month at 2 vCPU, from credits shared with Premium",
+        "evidence": [
+          {
+            "facts": [
+              "rounding",
+              "start"
+            ],
+            "url": "https://sengi.run/pricing",
+            "quote": "each job's time rounds up to a whole minute. Boot and teardown are never billed.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "free_minutes"
+            ],
+            "url": "https://sengi.run/pricing",
+            "quote": "New accounts get 3,000 free credits each month, with no card.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
@@ -209,8 +321,7 @@
             }
           }
         }
-      },
-      "measured_status": "measured"
+      }
     },
     {
       "id": "sengi-premium",
@@ -218,13 +329,42 @@
       "tier": "sengi-premium-N-ubuntu-2404",
       "availability": "available",
       "billing": {
-        "rule": "Per minute, each job rounded up once; boot and teardown unbilled",
+        "rule": "Per minute, each job rounded up once; boot and teardown unbilled. 3,000 free credits a month, shared with Basic: 1,000 minutes at 2 vCPU.",
         "increment_seconds": 60,
         "minimum_seconds": 60,
         "boot_billed": false
       },
       "source": "https://sengi.run/",
       "checked": "2026-12-15",
+      "measured_status": "measured",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "free_minutes": 1000,
+        "terms": "1,000 free minutes a month at 2 vCPU, from credits shared with Basic",
+        "evidence": [
+          {
+            "facts": [
+              "rounding",
+              "start"
+            ],
+            "url": "https://sengi.run/pricing",
+            "quote": "each job's time rounds up to a whole minute. Boot and teardown are never billed.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "free_minutes"
+            ],
+            "url": "https://sengi.run/pricing",
+            "quote": "New accounts get 3,000 free credits each month, with no card.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
@@ -334,57 +474,74 @@
             }
           }
         }
-      },
-      "measured_status": "measured"
+      }
     },
     {
       "id": "ubicloud",
-      "name": "Ubicloud",
-      "tier": "ubicloud-standard-N, Linux x64",
+      "name": "Ubicloud Standard",
+      "tier": "ubicloud-standard-N label. Premium is the default: switch it off in the account settings to get this rate",
       "availability": "available",
       "billing": {
-        "rule": "Billed per minute. $2.50 a month of free credit.",
+        "rule": "Premium is the default and has to be switched off in the account settings to get this rate. Billed per minute, and the pricing page does not say how a partial minute is rounded. $2.50 a month of free credit.",
         "increment_seconds": 60,
         "minimum_seconds": 60,
         "boot_billed": false
       },
       "source": "https://www.ubicloud.com/docs/about/pricing",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
+      "measured_status": "see ubicloud-on-premium",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "credit_usd": 2.5,
+        "terms": "For accounts with premium runners turned off; they are on by default for new users. $2.50 of free credit a month",
+        "evidence": [
+          {
+            "facts": [
+              "billing"
+            ],
+            "url": "https://www.ubicloud.com/docs/about/pricing",
+            "quote": "We calculate resource consumption at per minute granularity",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "credit_usd"
+            ],
+            "url": "https://www.ubicloud.com/docs/about/pricing",
+            "quote": "Every account gets a $2.5/month credit",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://www.ubicloud.com/docs/changelog/2026-09",
+            "quote": "billing only covers job execution, not provisioning",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "default"
+            ],
+            "url": "https://www.ubicloud.com/docs/about/pricing",
+            "quote": "All new users get the superior performance of our premium runners by default. You disable premium runners in your account settings if you want to use standard runners instead.",
+            "read": "2026-12-22"
+          }
+        ],
+        "unknown": [
+          "rounding"
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
             "amount": 0.00125,
             "currency": "USD",
             "per": "minute"
-          },
-          "measured": {
-            "samples": 5,
-            "failures": 0,
-            "infra_failures": 0,
-            "median_wall_seconds": 198,
-            "median_queue_seconds": 17,
-            "median_billed_minutes": 4,
-            "median_cost_usd": 0.005
-          },
-          "measured_by_job": {
-            "oncall-typecheck": {
-              "samples": 5,
-              "failures": 0,
-              "infra_failures": 0,
-              "median_wall_seconds": 48,
-              "median_queue_seconds": 17,
-              "median_billed_minutes": 1,
-              "median_cost_usd": 0.00125
-            },
-            "t3code-test-server": {
-              "samples": 5,
-              "failures": 0,
-              "infra_failures": 0,
-              "median_wall_seconds": 198,
-              "median_queue_seconds": 17,
-              "median_billed_minutes": 4,
-              "median_cost_usd": 0.005
-            }
           }
         },
         "4": {
@@ -392,35 +549,6 @@
             "amount": 0.0025,
             "currency": "USD",
             "per": "minute"
-          },
-          "measured": {
-            "samples": 5,
-            "failures": 0,
-            "infra_failures": 0,
-            "median_wall_seconds": 168,
-            "median_queue_seconds": 14,
-            "median_billed_minutes": 3,
-            "median_cost_usd": 0.0075
-          },
-          "measured_by_job": {
-            "oncall-typecheck": {
-              "samples": 5,
-              "failures": 0,
-              "infra_failures": 0,
-              "median_wall_seconds": 45,
-              "median_queue_seconds": 15,
-              "median_billed_minutes": 1,
-              "median_cost_usd": 0.0025
-            },
-            "t3code-test-server": {
-              "samples": 5,
-              "failures": 0,
-              "infra_failures": 0,
-              "median_wall_seconds": 168,
-              "median_queue_seconds": 14,
-              "median_billed_minutes": 3,
-              "median_cost_usd": 0.0075
-            }
           }
         },
         "8": {
@@ -428,39 +556,109 @@
             "amount": 0.005,
             "currency": "USD",
             "per": "minute"
-          },
-          "measured": {
-            "samples": 5,
-            "failures": 0,
-            "infra_failures": 0,
-            "median_wall_seconds": 166,
-            "median_queue_seconds": 16,
-            "median_billed_minutes": 3,
-            "median_cost_usd": 0.015
-          },
-          "measured_by_job": {
-            "oncall-typecheck": {
-              "samples": 5,
-              "failures": 0,
-              "infra_failures": 0,
-              "median_wall_seconds": 36,
-              "median_queue_seconds": 15,
-              "median_billed_minutes": 1,
-              "median_cost_usd": 0.005
-            },
-            "t3code-test-server": {
-              "samples": 5,
-              "failures": 0,
-              "infra_failures": 0,
-              "median_wall_seconds": 166,
-              "median_queue_seconds": 16,
-              "median_billed_minutes": 3,
-              "median_cost_usd": 0.015
-            }
           }
         }
       },
-      "measured_status": "measured"
+      "vendor": "Ubicloud",
+      "machine_types": {
+        "2": "standard",
+        "4": "standard",
+        "8": "standard"
+      }
+    },
+    {
+      "id": "ubicloud-premium",
+      "name": "Ubicloud Premium",
+      "tier": "ubicloud-standard-N label. The default for new users",
+      "availability": "available",
+      "billing": {
+        "rule": "The default for new users. Billed per minute, and the pricing page does not say how a partial minute is rounded. A job that falls back to a Standard machine is billed at the Standard rate. $2.50 a month of free credit.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://www.ubicloud.com/docs/about/pricing",
+      "checked": "2026-12-23",
+      "measured_status": "see ubicloud-on-premium",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "credit_usd": 2.5,
+        "terms": "The default for new users. $2.50 of free credit a month",
+        "evidence": [
+          {
+            "facts": [
+              "billing"
+            ],
+            "url": "https://www.ubicloud.com/docs/about/pricing",
+            "quote": "We calculate resource consumption at per minute granularity",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "credit_usd"
+            ],
+            "url": "https://www.ubicloud.com/docs/about/pricing",
+            "quote": "Every account gets a $2.5/month credit",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://www.ubicloud.com/docs/changelog/2026-09",
+            "quote": "billing only covers job execution, not provisioning",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "default"
+            ],
+            "url": "https://www.ubicloud.com/docs/about/pricing",
+            "quote": "All new users get the superior performance of our premium runners by default. You disable premium runners in your account settings if you want to use standard runners instead.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "fallback"
+            ],
+            "url": "https://www.ubicloud.com/docs/changelog/2026-09",
+            "quote": "If you get premium hardware for a standard request, it's free; if you get standard hardware for a premium request, you're billed at the standard rate.",
+            "read": "2026-12-22"
+          }
+        ],
+        "unknown": [
+          "rounding"
+        ]
+      },
+      "vendor": "Ubicloud",
+      "variant_of": "ubicloud",
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.002,
+            "currency": "USD",
+            "per": "minute"
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.008,
+            "currency": "USD",
+            "per": "minute"
+          }
+        }
+      }
     },
     {
       "id": "blacksmith",
@@ -474,7 +672,38 @@
         "boot_billed": false
       },
       "source": "https://www.blacksmith.sh/pricing",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
+      "measured_status": "measured",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "free_minutes": 3000,
+        "unknown": [
+          "rounding"
+        ],
+        "terms": "3,000 free minutes a month at 2 vCPU",
+        "evidence": [
+          {
+            "facts": [
+              "free_minutes"
+            ],
+            "url": "https://docs.blacksmith.sh/blacksmith-runners/overview",
+            "quote": "Blacksmith provides 3000 x64 2vCPU minutes for free per month per organization",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://docs.blacksmith.sh/blacksmith-runners/flex-scheduling",
+            "quote": "You pay only for the minutes a job runs. Time spent waiting in the queue is free.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
@@ -586,8 +815,7 @@
           },
           "price_inferred": true
         }
-      },
-      "measured_status": "measured"
+      }
     },
     {
       "id": "warpbuild",
@@ -602,6 +830,37 @@
       },
       "source": "https://www.warpbuild.com/pricing",
       "checked": "2026-12-07",
+      "measured_status": "awaiting measurement",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "unknown": [
+          "rounding",
+          "free_minutes"
+        ],
+        "terms": "Its docs mention a free usage limit without an amount, so none is counted",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://www.warpbuild.com/pricing",
+            "quote": "CI runners are billed on a per-minute basis",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://www.warpbuild.com/answers/do-i-pay-for-both-the-runner-and-the-docker-builder",
+            "quote": "The runner bills per minute for as long as the job runs.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
@@ -639,26 +898,198 @@
             "t3code-test-server": null
           }
         }
-      },
-      "measured_status": "awaiting measurement"
+      }
     },
     {
       "id": "namespace",
       "name": "Namespace",
-      "tier": "Pay as you go",
+      "tier": "Pay as you go, 4 GB for each vCPU",
       "availability": "available",
       "billing": {
         "rule": "One-minute minimum, then the next 15 seconds round down.",
         "increment_seconds": 60,
         "minimum_seconds": 60,
-        "boot_billed": false
+        "boot_billed": false,
+        "grace_seconds": 15
       },
       "source": "https://namespace.so/pricing",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "plans": [
+          {
+            "name": "Developer plan, pay as you go",
+            "usd": 0
+          },
+          {
+            "name": "Team plan",
+            "usd": 100,
+            "included_minutes": 25000
+          },
+          {
+            "name": "Business plan",
+            "usd": 250,
+            "included_minutes": 62500
+          }
+        ],
+        "terms": "Lowest of pay as you go, the $100 Team plan and the $250 Business plan. Its rounding adds a quarter of a minute a job on average",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://namespace.so/pricing",
+            "quote": "While we account for a minimum of 1 minute, we always round the next 15 seconds down.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://namespace.so/pricing",
+            "quote": "100,000 unit minutes",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://namespace.so/docs/architecture/compute/machine-shapes",
+            "quote": "An instance is only accounted for the time it runs a job.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
             "amount": 0.006,
+            "currency": "USD",
+            "per": "minute"
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.012,
+            "currency": "USD",
+            "per": "minute"
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.024,
+            "currency": "USD",
+            "per": "minute"
+          }
+        }
+      },
+      "machine_types": {
+        "2": "2x8",
+        "4": "4x16",
+        "8": "8x32"
+      }
+    },
+    {
+      "id": "namespace-half",
+      "name": "Namespace half-memory",
+      "variant_of": "namespace",
+      "vendor": "Namespace",
+      "tier": "Pay as you go, 2 GB for each vCPU",
+      "availability": "available",
+      "memory_gb": {
+        "2": 4,
+        "4": 8,
+        "8": 16
+      },
+      "billing": {
+        "rule": "One-minute minimum, then the next 15 seconds round down.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false,
+        "grace_seconds": 15
+      },
+      "source": "https://namespace.so/pricing",
+      "checked": "2026-12-23",
+      "measured_status": "measured",
+      "monthly": {
+        "plans": [
+          {
+            "name": "Developer plan, pay as you go",
+            "usd": 0
+          },
+          {
+            "name": "Team plan",
+            "usd": 100,
+            "included_minutes": 50000
+          },
+          {
+            "name": "Business plan",
+            "usd": 250,
+            "included_minutes": 125000
+          }
+        ],
+        "terms": "Lowest of pay as you go, the $100 Team plan and the $250 Business plan. Its rounding adds a quarter of a minute a job on average",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://namespace.so/pricing",
+            "quote": "While we account for a minimum of 1 minute, we always round the next 15 seconds down.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://namespace.so/pricing",
+            "quote": "100,000 unit minutes",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://namespace.so/docs/architecture/compute/machine-shapes",
+            "quote": "An instance is only accounted for the time it runs a job.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans",
+              "price"
+            ],
+            "url": "https://namespace.so/pricing",
+            "quote": "2 vCPU 4 GB 2 $ 0.002 / min $ 0.003 / min",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "price"
+            ],
+            "url": "https://namespace.so/pricing",
+            "quote": "4 vCPU 8 GB 4 $ 0.004 / min $ 0.006 / min",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "price"
+            ],
+            "url": "https://namespace.so/pricing",
+            "quote": "8 vCPU 16 GB 8 $ 0.008 / min $ 0.012 / min",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.003,
             "currency": "USD",
             "per": "minute"
           },
@@ -694,7 +1125,7 @@
         },
         "4": {
           "price": {
-            "amount": 0.012,
+            "amount": 0.006,
             "currency": "USD",
             "per": "minute"
           },
@@ -730,7 +1161,7 @@
         },
         "8": {
           "price": {
-            "amount": 0.024,
+            "amount": 0.012,
             "currency": "USD",
             "per": "minute"
           },
@@ -765,7 +1196,11 @@
           }
         }
       },
-      "measured_status": "measured"
+      "machine_types": {
+        "2": "2x4",
+        "4": "4x8",
+        "8": "8x16"
+      }
     },
     {
       "id": "depot",
@@ -779,7 +1214,55 @@
         "boot_billed": false
       },
       "source": "https://depot.dev/docs/github-actions/runner-types",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "plans": [
+          {
+            "name": "Developer plan (1 user)",
+            "usd": 20,
+            "included_minutes": 2000,
+            "seats": 1
+          },
+          {
+            "name": "Startup plan (unlimited users)",
+            "usd": 200,
+            "included_minutes": 20000
+          }
+        ],
+        "terms": "Lower of the $20 Developer plan (1 user, 2,000 minutes) and the $200 Startup plan (any number of users, 20,000 minutes)",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://depot.dev/docs/github-actions/overview",
+            "quote": "Runners usage is tracked by the second, with no one-minute minimum per run.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://depot.dev/docs/github-actions/overview",
+            "quote": "Plan cost $20/month $200/month Custom GitHub Actions minutes 2,000 included/month + $0.006/minute after 20,000 included/month + $0.006/minute after",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://depot.dev/docs/github-actions/runner-types",
+            "quote": "Elapsed minutes is the clock time spent executing your jobs.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
@@ -817,26 +1300,46 @@
             "t3code-test-server": null
           }
         }
-      },
-      "measured_status": "awaiting measurement"
+      }
     },
     {
-      "id": "latchkey",
-      "name": "Latchkey",
-      "tier": "Linux runners",
+      "id": "starsling",
+      "name": "StarSling",
+      "tier": "CPU runners",
       "availability": "available",
       "billing": {
-        "rule": "Per minute, rounded up per job. Plans start at $5 a month.",
-        "increment_seconds": 60,
-        "minimum_seconds": 60,
+        "rule": "Per second, from job start to finish; queue time free. 2,000 free minutes in the first month only.",
+        "increment_seconds": 1,
+        "minimum_seconds": 1,
         "boot_billed": false
       },
-      "source": "https://latchkey.dev/pricing",
-      "checked": "2026-12-22",
+      "source": "https://starsling.dev/pricing",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "one_time_credit": "2,000 minutes in the first month",
+        "terms": "No plan fee",
+        "evidence": [
+          {
+            "facts": [
+              "rounding",
+              "start"
+            ],
+            "url": "https://starsling.dev/pricing",
+            "quote": "Every job is billed in whole seconds from job start to finish",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
-            "amount": 0.0025,
+            "amount": 0.004,
             "currency": "USD",
             "per": "minute"
           },
@@ -848,7 +1351,7 @@
         },
         "4": {
           "price": {
-            "amount": 0.005,
+            "amount": 0.008,
             "currency": "USD",
             "per": "minute"
           },
@@ -860,7 +1363,7 @@
         },
         "8": {
           "price": {
-            "amount": 0.01,
+            "amount": 0.016,
             "currency": "USD",
             "per": "minute"
           },
@@ -870,22 +1373,902 @@
             "t3code-test-server": null
           }
         }
-      },
-      "measured_status": "awaiting measurement"
+      }
     },
     {
-      "id": "compiler",
-      "name": "compiler.dev",
-      "tier": "Linux runners",
+      "id": "avrea",
+      "name": "Avrea",
+      "tier": "Linux x64",
       "availability": "available",
       "billing": {
-        "rule": "Per minute, from prepaid credit. Organizations created before 4 November 2026 keep their earlier prices.",
+        "rule": "Per second. $12 of credit a month for each organization: 3,000 minutes at 2 vCPU.",
+        "increment_seconds": 1,
+        "minimum_seconds": 1,
+        "boot_billed": false
+      },
+      "source": "https://avrea.com/pricing",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "credit_usd": 12,
+        "terms": "$12 of credit a month, which covers 3,000 minutes at 2 vCPU",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://avrea.com/pricing",
+            "quote": "Runners are billed by the second at the per-minute rates above.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "credit_usd"
+            ],
+            "url": "https://avrea.com/pricing",
+            "quote": "Pay as you go includes $12 in credit each month per organization.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://docs.avrea.com/billing/",
+            "quote": "Usage is metered per second of job run time, at per-minute rates.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.008,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.016,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      }
+    },
+    {
+      "id": "luxor",
+      "name": "Luxor Runners",
+      "vendor": "Luxor",
+      "tier": "luxor-ubuntu small, medium and large",
+      "availability": "available",
+      "memory_gb": {
+        "2": 4,
+        "4": 8,
+        "8": 16
+      },
+      "billing": {
+        "rule": "Per second, queue time free. $100 of free credit with a card on file.",
+        "increment_seconds": 1,
+        "minimum_seconds": 1,
+        "boot_billed": false
+      },
+      "source": "https://luxor.ai/products/runners",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "monthly": {
+        "one_time_credit": "$100, with a card on file",
+        "terms": "No plan fee",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://luxor.ai/products/runners",
+            "quote": "Compute is billed by the second.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://luxor.ai/products/runners",
+            "quote": "Queue time is never billed. Pay for what runs.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.008,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.016,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      }
+    },
+    {
+      "id": "buildpulse",
+      "name": "BuildPulse",
+      "tier": "Linux x64",
+      "availability": "available",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "billing": {
+        "rule": "Per minute. 3,000 free minutes a month.",
         "increment_seconds": 60,
         "minimum_seconds": 60,
         "boot_billed": false
       },
-      "source": "https://compiler.dev/pricing",
-      "checked": "2026-12-22",
+      "source": "https://buildpulse.io/pricing",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "monthly": {
+        "free_minutes": 3000,
+        "unknown": [
+          "rounding"
+        ],
+        "terms": "3,000 free minutes a month at 2 vCPU",
+        "evidence": [
+          {
+            "facts": [
+              "free_minutes"
+            ],
+            "url": "https://buildpulse.io/pricing",
+            "quote": "3,000 free minutes every month, then per-minute pricing with no minimums",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://buildpulse.io/docs/runners/quickstart",
+            "quote": "Waiting in the queue and the machine starting are not billed.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.008,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.016,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      }
+    },
+    {
+      "id": "machine",
+      "name": "machine.dev",
+      "tier": "Linux x64, on-demand, us-east-1",
+      "availability": "available",
+      "memory_gb": {
+        "2": 4,
+        "4": 8,
+        "8": 16
+      },
+      "billing": {
+        "rule": "Per minute the job runs; start and teardown unbilled. $10 of credit once.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://machine.dev/pricing/",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "monthly": {
+        "unknown": [
+          "rounding"
+        ],
+        "one_time_credit": "$10",
+        "terms": "On-demand machines, no plan fee. Monthly credit plans from $25 add up to 25% more credit, not counted",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://machine.dev/docs/",
+            "quote": "Per-minute billing in real dollars",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://machine.dev/docs/",
+            "quote": "You only pay for runtime",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.00297,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.00595,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.0119,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      }
+    },
+    {
+      "id": "machine-spot",
+      "name": "machine.dev spot",
+      "variant_of": "machine",
+      "tier": "Linux x64 spot, us-east-1 at 2 and 4 vCPU, eu-south-2 at 8",
+      "availability": "available, can be interrupted",
+      "memory_gb": {
+        "2": 4,
+        "4": 8,
+        "8": 16
+      },
+      "billing": {
+        "rule": "Per minute the job runs, at the spot price in the cheapest region; start and teardown unbilled. $10 of credit once.",
+        "increment_seconds": 60,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://machine.dev/pricing/",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "vendor": "machine.dev",
+      "interruptible": true,
+      "monthly": {
+        "unknown": [
+          "rounding"
+        ],
+        "one_time_credit": "$10",
+        "terms": "Hosted. The page shows an interruption rate above 20% at 2 and 4 vCPU, and below 5% at 8",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://machine.dev/docs/",
+            "quote": "Per-minute billing in real dollars",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://machine.dev/docs/",
+            "quote": "You only pay for runtime",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.00083,
+            "currency": "USD",
+            "per": "minute"
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.00195,
+            "currency": "USD",
+            "per": "minute"
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.00257,
+            "currency": "USD",
+            "per": "minute"
+          }
+        }
+      }
+    },
+    {
+      "id": "boat",
+      "name": "boat",
+      "tier": "small, default and large",
+      "availability": "available",
+      "memory_gb": {
+        "2": 4,
+        "4": 8,
+        "8": 16
+      },
+      "billing": {
+        "rule": "Per second, from create to delete, with no start fee. Needs a plan from $20 a month; 8 vCPU needs the $100 plan.",
+        "increment_seconds": 1,
+        "minimum_seconds": 1,
+        "boot_billed": true
+      },
+      "source": "https://docs.boat.dev/ci",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "monthly": {
+        "plans": [
+          {
+            "name": "$20 plan",
+            "usd": 20,
+            "included_usd": 20,
+            "seats": 1,
+            "extra_seat_usd": 20,
+            "seat_adds_included": true,
+            "sizes": [
+              "2",
+              "4"
+            ]
+          },
+          {
+            "name": "$100 plan",
+            "usd": 100,
+            "included_usd": 105,
+            "seats": 1,
+            "extra_seat_usd": 100,
+            "seat_adds_included": true
+          },
+          {
+            "name": "$250 plan",
+            "usd": 250,
+            "included_usd": 268,
+            "seats": 1,
+            "extra_seat_usd": 250,
+            "seat_adds_included": true
+          },
+          {
+            "name": "$500 plan",
+            "usd": 500,
+            "included_usd": 545,
+            "seats": 1,
+            "extra_seat_usd": 500,
+            "seat_adds_included": true
+          },
+          {
+            "name": "$1,000 plan",
+            "usd": 1000,
+            "included_usd": 1110,
+            "seats": 1,
+            "extra_seat_usd": 1000,
+            "seat_adds_included": true
+          },
+          {
+            "name": "$2,000 plan",
+            "usd": 2000,
+            "included_usd": 2250,
+            "seats": 1,
+            "extra_seat_usd": 2000,
+            "seat_adds_included": true
+          }
+        ],
+        "terms": "Plans from $20 a month for each seat, with that much use included. 8 vCPU needs the $100 plan",
+        "evidence": [
+          {
+            "facts": [
+              "rounding",
+              "start"
+            ],
+            "url": "https://docs.boat.dev/ci",
+            "quote": "The CI rate, per second from create to delete.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://docs.boat.dev/pricing",
+            "quote": "A 5-seat organization on the $20 plan pays $100 a month. Each seat adds the plan's included amounts.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.00175,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.0035,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.007,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      }
+    },
+    {
+      "id": "blinkvm",
+      "name": "BlinkVM",
+      "tier": "blink, blink-4vcpu, blink-8vcpu",
+      "availability": "available, can be interrupted",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "billing": {
+        "rule": "Per second, 60-second minimum; boot unbilled. Jobs run on AWS spot machines at a fixed rate. $10 of credit once.",
+        "increment_seconds": 1,
+        "minimum_seconds": 60,
+        "boot_billed": false
+      },
+      "source": "https://blinkvm.dev/pricing/",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "interruptible": true,
+      "monthly": {
+        "one_time_credit": "$10",
+        "terms": "Hosted, on AWS spot machines at a fixed rate",
+        "evidence": [
+          {
+            "facts": [
+              "rounding",
+              "start",
+              "interruptible"
+            ],
+            "url": "https://blinkvm.dev/pricing/",
+            "quote": "Billed per second of job execution, with a 60-second minimum per job: booting and tearing down the VM is free, and every job runs on EC2 Spot at the fixed rate.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.002,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.004,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.0073,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      }
+    },
+    {
+      "id": "celesto",
+      "name": "Celesto",
+      "tier": "Memory, Large and XL",
+      "availability": "available",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "billing": {
+        "rule": "Per second, from prepaid credit. $5 trial credit once, up to 2 vCPU.",
+        "increment_seconds": 1,
+        "minimum_seconds": 1,
+        "boot_billed": false
+      },
+      "source": "https://celesto.ai/ci",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "monthly": {
+        "one_time_credit": "$5",
+        "terms": "Prepaid credit",
+        "caveat": "runs on prepaid credit",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://celesto.ai/ci",
+            "quote": "Usage is counted in whole seconds, with no per-minute rounding or minimum charge",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://celesto.ai/pricing",
+            "quote": "No subscription or monthly minimum",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://celesto.ai/ci",
+            "quote": "You pay per second for job time; queue time, runner startup, and cleanup are free.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.00066667,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.00133333,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.00266667,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      }
+    },
+    {
+      "id": "celesto-4gb",
+      "name": "Celesto Standard",
+      "variant_of": "celesto",
+      "tier": "Standard, 2 vCPU with 4 GB",
+      "availability": "available",
+      "memory_gb": {
+        "2": 4
+      },
+      "billing": {
+        "rule": "Per second, from prepaid credit. $5 trial credit once, up to 2 vCPU.",
+        "increment_seconds": 1,
+        "minimum_seconds": 1,
+        "boot_billed": false
+      },
+      "source": "https://celesto.ai/ci",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "vendor": "Celesto",
+      "monthly": {
+        "one_time_credit": "$5",
+        "terms": "Prepaid credit",
+        "caveat": "runs on prepaid credit",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://celesto.ai/ci",
+            "quote": "Usage is counted in whole seconds, with no per-minute rounding or minimum charge",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://celesto.ai/pricing",
+            "quote": "No subscription or monthly minimum",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://celesto.ai/ci",
+            "quote": "You pay per second for job time; queue time, runner startup, and cleanup are free.",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.0005,
+            "currency": "USD",
+            "per": "minute"
+          }
+        }
+      }
+    },
+    {
+      "id": "runcloud",
+      "name": "Run Cloud",
+      "vendor": "Run Cloud",
+      "tier": "runcloud-standard-N",
+      "availability": "available",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "billing": {
+        "rule": "Per second, runner start and stop included: $0.00000492 for each physical core (two vCPUs) and $0.00000083175 for each GiB. CPU and memory used above the reserved size are billed at the same rates.",
+        "increment_seconds": 1,
+        "minimum_seconds": 1,
+        "boot_billed": true
+      },
+      "source": "https://docs.run.cloud/ci/actions-runners",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "monthly": {
+        "floor": true,
+        "terms": "A floor: CPU and memory used above the reserved size are billed on top. Start and stop are billed",
+        "caveat": "bills use above the reserved size on top",
+        "evidence": [
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://run.cloud/ci/",
+            "quote": "Each Run Cloud job also bills the seconds its runner takes to start and stop",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://run.cloud/ci/",
+            "quote": "Runner compute is billed by the second based on the CPU and memory used by your jobs.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "price"
+            ],
+            "url": "https://docs.run.cloud/ci/actions-runners",
+            "quote": "Runner sandboxes are billed like any run.cloud sandbox, by the second: $0.00000492 per physical core-second and $0.00000083175 per GiB-second (one physical core is two vCPUs).",
+            "read": "2026-12-22"
+          }
+        ]
+      },
+      "shapes": {
+        "2": {
+          "price": {
+            "amount": 0.00069444,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "4": {
+          "price": {
+            "amount": 0.00138888,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        },
+        "8": {
+          "price": {
+            "amount": 0.00277776,
+            "currency": "USD",
+            "per": "minute"
+          },
+          "measured": null,
+          "measured_by_job": {
+            "oncall-typecheck": null,
+            "t3code-test-server": null
+          }
+        }
+      }
+    },
+    {
+      "id": "bead",
+      "name": "bead",
+      "tier": "bead-small, bead, bead-large",
+      "availability": "available",
+      "memory_gb": {
+        "2": 4,
+        "4": 8,
+        "8": 16
+      },
+      "billing": {
+        "rule": "Per second, from when bead accepts the machine until it is deleted, from prepaid credit.",
+        "increment_seconds": 1,
+        "minimum_seconds": 1,
+        "boot_billed": true
+      },
+      "source": "https://bead.run/pricing",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "monthly": {
+        "terms": "Prepaid credit. Start and stop are billed",
+        "evidence": [
+          {
+            "facts": [
+              "rounding"
+            ],
+            "url": "https://bead.run/pricing",
+            "quote": "You pay by the second with no minimum per job.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "start"
+            ],
+            "url": "https://bead.run/references/ci.md",
+            "quote": "per second from when bead accepts the machine until it is deleted, with no per-job minimum",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
@@ -923,26 +2306,75 @@
             "t3code-test-server": null
           }
         }
-      },
-      "measured_status": "awaiting measurement"
+      }
     },
     {
-      "id": "starsling",
-      "name": "StarSling",
-      "tier": "CPU runners",
-      "availability": "available",
-      "billing": {
-        "rule": "Per minute.",
-        "increment_seconds": 60,
-        "minimum_seconds": 60,
-        "boot_billed": false
+      "id": "runson",
+      "name": "RunsOn",
+      "tier": "AWS spot machines in your account: m8a.large, m8a.xlarge, c8id.2xlarge, us-east-1; 7-day average on 2026-12-19",
+      "availability": "available, can be interrupted",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 16
       },
-      "source": "https://starsling.dev/pricing",
-      "checked": "2026-12-22",
+      "billing": {
+        "rule": "Paid to AWS per second, 60 s minimum; boot is billed; disk and public IPv4 included. RunsOn's license is extra, from $350 a year.",
+        "increment_seconds": 1,
+        "minimum_seconds": 60,
+        "boot_billed": true
+      },
+      "source": "https://runs-on.com/pricing/",
+      "checked": "2026-12-21",
+      "measured_status": "awaiting measurement",
+      "interruptible": true,
+      "monthly": {
+        "fixed_usd": 6.66,
+        "plans": [
+          {
+            "name": "Starter license, a twelfth of $350 a year",
+            "usd": 29.166666666666668,
+            "max_jobs": 50000
+          },
+          {
+            "name": "Growth license, a twelfth of $1,050 a year",
+            "usd": 87.5,
+            "max_jobs": 200000
+          },
+          {
+            "name": "Scale license, a twelfth of $2,100 a year",
+            "usd": 175,
+            "max_jobs": 500000
+          },
+          {
+            "name": "Enterprise license, a twelfth of $4,200 a year",
+            "usd": 350
+          }
+        ],
+        "terms": "Spot machines in your own AWS account. Includes a twelfth of the $350 yearly license and $6.66 a month for the control plane",
+        "evidence": [
+          {
+            "facts": [
+              "fixed_usd"
+            ],
+            "url": "https://runs-on.com/pricing/",
+            "quote": "With zero jobs, the control plane still costs about $6.66 per month.",
+            "read": "2026-12-22"
+          },
+          {
+            "facts": [
+              "plans"
+            ],
+            "url": "https://runs-on.com/pricing/",
+            "quote": "$350",
+            "read": "2026-12-22"
+          }
+        ]
+      },
       "shapes": {
         "2": {
           "price": {
-            "amount": 0.004,
+            "amount": 0.001,
             "currency": "USD",
             "per": "minute"
           },
@@ -954,7 +2386,7 @@
         },
         "4": {
           "price": {
-            "amount": 0.008,
+            "amount": 0.0017,
             "currency": "USD",
             "per": "minute"
           },
@@ -966,7 +2398,7 @@
         },
         "8": {
           "price": {
-            "amount": 0.016,
+            "amount": 0.0023,
             "currency": "USD",
             "per": "minute"
           },
@@ -976,26 +2408,37 @@
             "t3code-test-server": null
           }
         }
-      },
-      "measured_status": "awaiting measurement"
+      }
     },
     {
-      "id": "avrea",
-      "name": "Avrea",
-      "tier": "Linux x64",
+      "id": "codebuild",
+      "name": "AWS CodeBuild",
+      "vendor": "AWS CodeBuild",
+      "tier": "general1.small, medium and large, on-demand, us-east-1, in your AWS account",
       "availability": "available",
+      "memory_gb": {
+        "2": 4,
+        "4": 8,
+        "8": 16
+      },
       "billing": {
-        "rule": "Per minute. 3,000 free minutes a month at 2 vCPU.",
+        "rule": "Per minute, from submitting the build to its end, each build rounded up. 100 free minutes a month at 2 vCPU.",
         "increment_seconds": 60,
         "minimum_seconds": 60,
-        "boot_billed": false
+        "boot_billed": true
       },
-      "source": "https://avrea.com/pricing",
-      "checked": "2026-12-22",
+      "source": "https://aws.amazon.com/codebuild/pricing/",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "monthly": {
+        "free_minutes": 100,
+        "terms": "On your AWS bill. 100 free minutes a month at 2 vCPU",
+        "evidence": []
+      },
       "shapes": {
         "2": {
           "price": {
-            "amount": 0.004,
+            "amount": 0.005,
             "currency": "USD",
             "per": "minute"
           },
@@ -1007,7 +2450,7 @@
         },
         "4": {
           "price": {
-            "amount": 0.008,
+            "amount": 0.01,
             "currency": "USD",
             "per": "minute"
           },
@@ -1019,7 +2462,7 @@
         },
         "8": {
           "price": {
-            "amount": 0.016,
+            "amount": 0.02,
             "currency": "USD",
             "per": "minute"
           },
@@ -1029,13 +2472,12 @@
             "t3code-test-server": null
           }
         }
-      },
-      "measured_status": "awaiting measurement"
+      }
     },
     {
       "id": "aws-on-demand",
       "name": "AWS EC2 on-demand",
-      "tier": "m7i.large / xlarge / 2xlarge, us-east-1, Linux (AWS price list, 2026-11-07)",
+      "tier": "m7i.large / xlarge / 2xlarge, us-east-1, Linux (AWS price list)",
       "availability": "available",
       "billing": {
         "rule": "Per second, 60 s minimum; boot is billed; disk and public IPv4 extra",
@@ -1044,7 +2486,18 @@
         "boot_billed": true
       },
       "source": "https://aws.amazon.com/ec2/pricing/on-demand/",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "floor": true,
+        "terms": "On your AWS bill. Disk and a public IPv4 address are extra",
+        "evidence": []
+      },
       "shapes": {
         "2": {
           "price": {
@@ -1082,13 +2535,12 @@
             "t3code-test-server": null
           }
         }
-      },
-      "measured_status": "awaiting measurement"
+      }
     },
     {
       "id": "aws-spot",
       "name": "AWS EC2 spot",
-      "tier": "m7i.large / xlarge / 2xlarge, us-east-1, Linux; spot price snapshot 2026-11-07, moves hourly",
+      "tier": "m7i.large / xlarge / 2xlarge, us-east-1, Linux; spot price snapshot 2026-12-22, moves hourly",
       "availability": "available, can be interrupted",
       "billing": {
         "rule": "Per second, 60 s minimum, at the spot price; boot is billed; disk and public IPv4 extra",
@@ -1097,11 +2549,23 @@
         "boot_billed": true
       },
       "source": "https://aws.amazon.com/ec2/spot/pricing/",
-      "checked": "2026-11-07",
+      "checked": "2026-12-22",
+      "measured_status": "awaiting measurement",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "interruptible": true,
+      "monthly": {
+        "floor": true,
+        "terms": "Spot machines in your own AWS account. Disk and a public IPv4 address are extra",
+        "evidence": []
+      },
       "shapes": {
         "2": {
           "price": {
-            "amount": 0.0449,
+            "amount": 0.0406,
             "currency": "USD",
             "per": "hour"
           },
@@ -1113,7 +2577,7 @@
         },
         "4": {
           "price": {
-            "amount": 0.0897,
+            "amount": 0.0846,
             "currency": "USD",
             "per": "hour"
           },
@@ -1125,7 +2589,7 @@
         },
         "8": {
           "price": {
-            "amount": 0.1774,
+            "amount": 0.1736,
             "currency": "USD",
             "per": "hour"
           },
@@ -1135,8 +2599,7 @@
             "t3code-test-server": null
           }
         }
-      },
-      "measured_status": "awaiting measurement"
+      }
     },
     {
       "id": "hetzner",
@@ -1150,7 +2613,17 @@
         "boot_billed": true
       },
       "source": "https://www.hetzner.com/cloud/general-purpose",
-      "checked": "2026-12-22",
+      "checked": "2026-12-23",
+      "measured_status": "awaiting measurement",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
+      },
+      "monthly": {
+        "terms": "One server for each job pays a full hour",
+        "evidence": []
+      },
       "shapes": {
         "2": {
           "price": {
@@ -1188,8 +2661,145 @@
             "t3code-test-server": null
           }
         }
+      }
+    }
+  ],
+  "measured_options": [
+    {
+      "id": "ubicloud-on-premium",
+      "name": "Ubicloud (ran on Premium machines)",
+      "vendor": "Ubicloud",
+      "tier": "ubicloud-standard-N label",
+      "source": "https://www.ubicloud.com/docs/about/pricing",
+      "memory_gb": {
+        "2": 8,
+        "4": 16,
+        "8": 32
       },
-      "measured_status": "awaiting measurement"
+      "machine_types": {
+        "2": "premium",
+        "4": "premium",
+        "8": "premium"
+      },
+      "rates": {
+        "standard": "ubicloud",
+        "premium": "ubicloud-premium"
+      },
+      "note": "Ubicloud's job logs show these runs were on Premium machines. Ubicloud charges the Standard rate when it upgrades a Standard request, and we have not confirmed which rate applied to our account, so its cost is given as a range from the Standard rate to the Premium rate.",
+      "measured_status": "measured",
+      "shapes": {
+        "2": {
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 198,
+            "median_queue_seconds": 17,
+            "median_billed_minutes": 4,
+            "median_cost_usd": 0.005,
+            "median_cost_usd_standard_rate": 0.005,
+            "median_cost_usd_premium_rate": 0.008
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 48,
+              "median_queue_seconds": 17,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.00125,
+              "median_cost_usd_standard_rate": 0.00125,
+              "median_cost_usd_premium_rate": 0.002
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 198,
+              "median_queue_seconds": 17,
+              "median_billed_minutes": 4,
+              "median_cost_usd": 0.005,
+              "median_cost_usd_standard_rate": 0.005,
+              "median_cost_usd_premium_rate": 0.008
+            }
+          }
+        },
+        "4": {
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 168,
+            "median_queue_seconds": 14,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.0075,
+            "median_cost_usd_standard_rate": 0.0075,
+            "median_cost_usd_premium_rate": 0.012
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 45,
+              "median_queue_seconds": 15,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.0025,
+              "median_cost_usd_standard_rate": 0.0025,
+              "median_cost_usd_premium_rate": 0.004
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 168,
+              "median_queue_seconds": 14,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.0075,
+              "median_cost_usd_standard_rate": 0.0075,
+              "median_cost_usd_premium_rate": 0.012
+            }
+          }
+        },
+        "8": {
+          "measured": {
+            "samples": 5,
+            "failures": 0,
+            "infra_failures": 0,
+            "median_wall_seconds": 166,
+            "median_queue_seconds": 16,
+            "median_billed_minutes": 3,
+            "median_cost_usd": 0.015,
+            "median_cost_usd_standard_rate": 0.015,
+            "median_cost_usd_premium_rate": 0.024
+          },
+          "measured_by_job": {
+            "oncall-typecheck": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 36,
+              "median_queue_seconds": 15,
+              "median_billed_minutes": 1,
+              "median_cost_usd": 0.005,
+              "median_cost_usd_standard_rate": 0.005,
+              "median_cost_usd_premium_rate": 0.008
+            },
+            "t3code-test-server": {
+              "samples": 5,
+              "failures": 0,
+              "infra_failures": 0,
+              "median_wall_seconds": 166,
+              "median_queue_seconds": 16,
+              "median_billed_minutes": 3,
+              "median_cost_usd": 0.015,
+              "median_cost_usd_standard_rate": 0.015,
+              "median_cost_usd_premium_rate": 0.024
+            }
+          }
+        }
+      }
     }
   ],
   "measured_job": "t3code-test-server",
@@ -1201,14 +2811,14 @@
       "options": [
         "blacksmith",
         "github",
-        "namespace",
+        "namespace-half",
         "sengi-basic",
         "sengi-premium",
-        "ubicloud"
+        "ubicloud-on-premium"
       ]
     }
   ],
   "runs_note": "Only GitHub-hosted has warmup rows (warmup: true); they are left out of the medians. Every other run is counted, first runs included.",
-  "medians_note": "Medians (median_wall_seconds, median_queue_seconds, median_billed_minutes, median_cost_usd) are of the runs that started and finished. A run that never started (infra_failures) has no time and is not in them; samples counts every scored run, and runs_in_medians in the CSV is samples minus infra_failures. An option with any infrastructure failure at a size ranks below options with none.",
-  "run_note": "Sengi's rows are dispatched from a standard paid Sengi account, in a second repository that holds the same two jobs at the same commits. The other options run from the first repository, in the same rounds. Depot is not measured: its trial on our account has ended and its jobs do not run. Its earlier figures stay in the earlier run file, linked from the changelog."
+  "medians_note": "Medians (median_wall_seconds, median_queue_seconds, median_billed_minutes, median_cost_usd) are of the runs that started and finished. A run that never started (infra_failures) has no time and is not in them; samples counts every scored run, and runs_in_medians in the CSV is samples minus infra_failures. An option with any infrastructure failure at a size ranks below options with none. Where the rate a run was billed at is not known, the result is in measured_options with both costs, median_cost_usd_standard_rate and median_cost_usd_premium_rate; median_cost_usd is then the lower of the two, which the ranking uses.",
+  "run_note": "Sengi's rows are dispatched from a standard paid Sengi account, in a second repository that holds the same two jobs at the same commits. The other options run from the first repository, in the same rounds. Depot is not measured: its trial on our account has ended and its jobs do not run. Its earlier figures stay in the earlier run file, linked from the changelog. Ubicloud's runs asked for its ubicloud-standard-N label and ran on its Premium machines: every job's log prints \"VM Family: premium\". Ubicloud charges the Standard rate when it upgrades a Standard request, and we have not confirmed which rate applied to our account, so the cost is given at both. Namespace ran on machines with 4, 8 and 16 GB at 2, 4 and 8 vCPU, half the memory of the others, and is priced for those machines. The machine type of each Ubicloud and Namespace run, read from its job log, is in the raw file (machine_type)."
 }

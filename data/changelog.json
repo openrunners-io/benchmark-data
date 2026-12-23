@@ -8,13 +8,114 @@
   "entries": [
     {
       "id": "price-reread",
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "kind": "site",
-      "summary": "Prices re-read on 22 December 2026: 11 of 15 confirmed against the vendor's own published price. A price that could not be confirmed keeps its earlier read date.",
+      "summary": "Prices re-read on 23 December 2026: 22 of 27 confirmed against the vendor's own published price. A price that could not be confirmed keeps its earlier read date.",
       "links": [
         {
           "label": "Runner pricing",
           "url": "/github-actions-runner-pricing/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "correction",
+      "summary": "Ubicloud's measured cost is now a range. The job logs show that all our Ubicloud runs of 19 November, 23 November and 7 December were on Premium machines. We asked for ubicloud-standard-N, and Ubicloud says: \"If you get premium hardware for a standard request, it's free.\" We have not confirmed whether the Standard or the Premium rate applied to our account, so we give the cost at both. For the run of 7 December the server test shard is $0.005 to $0.008 a job at 2 vCPU, $0.0075 to $0.012 at 4 and $0.015 to $0.024 at 8. The typecheck is $0.00125 to $0.002, $0.0025 to $0.004 and $0.005 to $0.008. The lower figure, at the Standard rate, is the one we published before, and it still sets the rank. Job times and queue times are unchanged. The run of 11 November was on Standard machines, at the Standard rate. Ubicloud Standard and Ubicloud Premium are both in the price tables, and the measured result is one row, Ubicloud (ran on Premium machines). Our Namespace results were on the wrong row. Those runs used machines with 4, 8 and 16 GB at 2, 4 and 8 vCPU, half the memory of the others, and stood on the row for 8, 16 and 32 GB, which costs twice as much a minute. They now have a row of their own, Namespace half-memory, and their costs and times are unchanged. The 8, 16 and 32 GB row is priced, not measured. The measured tables now show each runner's memory, and the raw files give the machine type of each Ubicloud and Namespace run.",
+      "links": [
+        {
+          "label": "Measured ranking",
+          "url": "/best-github-actions-runners/"
+        },
+        {
+          "label": "Benchmark",
+          "url": "/benchmark/"
+        },
+        {
+          "label": "Raw runs, 7 December",
+          "url": "/data/runs-20261207T1815.jsonl"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "correction",
+      "summary": "Monthly bills corrected. bead bills the time a machine takes to start and stop, so 20 seconds a job is now counted for it. GitHub is counted on the lowest plan that fits: Free, or Team at $4 a user, which its 4 and 8 vCPU runners need. Start time that a vendor does not state is counted as billed, as unstated rounding already was. Run Cloud uses its exact per-second rates. Blacksmith's static IPs are $250 a month for each organization. Namespace's 4 GB runner is added.",
+      "links": [
+        {
+          "label": "Cheapest runners by monthly bill",
+          "url": "/best/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "site",
+      "summary": "Runners are ranked by the whole monthly bill instead of the price per minute. Plan fees, included use, free minutes, monthly credit, rounding and billed start time are now numbers in benchmark.json, each with its source, and one calculation works out every bill on the site and in the calculator. There is a lowest bill at each of five volumes from 3,000 to 100,000 minutes a month. Spot machines are in a table of their own, and runners with 4 GB and 8 GB at 2 vCPU are ranked apart. StarSling and Avrea are corrected to per-second billing.",
+      "links": [
+        {
+          "label": "Cheapest runners by monthly bill",
+          "url": "/best/"
+        },
+        {
+          "label": "Cost calculator",
+          "url": "/github-actions-runner-pricing/#calculator"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "correction",
+      "summary": "AWS EC2 prices read again. Spot is $0.0406, $0.0846 and $0.1736 an hour at 2, 4 and 8 vCPU, down from the 7 November snapshot. On-demand is unchanged, and its note no longer carries the old date.",
+      "links": [
+        {
+          "label": "Benchmark",
+          "url": "/benchmark/"
+        },
+        {
+          "label": "What self-hosting costs",
+          "url": "/self-hosted-github-actions-runner-cost/"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "site",
+      "summary": "Options added to the price table: Celesto, Run Cloud, boat, BlinkVM, machine.dev, bead, BuildPulse and Luxor Runners among the hosted runners, and RunsOn and AWS CodeBuild among those billed through your own AWS account. Celesto lists the lowest hosted rate. The same companies are added to the security table. RunsOn's public benchmark is shown in a section of its own.",
+      "links": [
+        {
+          "label": "Runner pricing",
+          "url": "/github-actions-runner-pricing/"
+        },
+        {
+          "label": "Security table",
+          "url": "/github-actions-runner-security/"
+        },
+        {
+          "label": "RunsOn's public benchmark",
+          "url": "/best-github-actions-runners/#runson-benchmark"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "site",
+      "summary": "New listing rule: a runner service is listed only when its legal company or registered owner is named and there is at least a year of dated public record for the service or that company. It covers every price table, comparison and list. Services we could not confirm on both were removed, and are counted but not named. Two of them had listed prices: at 2 vCPU one was below Sengi Premium and one equal to it. Sengi, which runs this site, is the one exception: its record is shorter than a year.",
+      "links": [
+        {
+          "label": "The listing rule",
+          "url": "/new-github-actions-runner-companies/#rule"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "correction",
+      "summary": "Sengi's free allowance covers both its runners: 3,000 credits a month, which is 3,000 Basic or 1,000 Premium minutes at 2 vCPU. The site said it covered Basic only.",
+      "links": [
+        {
+          "label": "Sengi's pricing page",
+          "url": "https://sengi.run/pricing"
         }
       ]
     },
@@ -109,7 +210,7 @@
     {
       "date": "2026-12-07",
       "kind": "run",
-      "summary": "Run of 7 December 2026 (20261207T1815): 6 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, every run passed. Sengi was dispatched from a standard paid account in the second repository, in the same rounds as the other options. Not measured this run: depot (its trial on our account has ended and its jobs do not run), warpbuild, aws-on-demand and aws-spot (as before). Median queued to running, t3code-test-server: sengi-basic 10 s; ubicloud 14 to 17 s; sengi-premium 9 to 10 s; blacksmith 6 to 8 s; namespace 10 to 16 s; github 2 s. Median cost per job, t3code-test-server: sengi-basic 2/4/8 vCPU $0.004/$0.006/$0.012; ubicloud 2/4/8 vCPU $0.005/$0.0075/$0.015; sengi-premium 2/4/8 vCPU $0.009/$0.018/$0.036; blacksmith 2/4/8 vCPU $0.012/$0.032/$0.048; namespace 2/4/8 vCPU $0.015/$0.03/$0.036; github 2 vCPU $0.03.",
+      "summary": "Run of 7 December 2026 (20261207T1815): 6 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, every run passed. Sengi was dispatched from a standard paid account in the second repository, in the same rounds as the other options. Not measured this run: depot (its trial on our account has ended and its jobs do not run), warpbuild, aws-on-demand and aws-spot (as before). Median queued to running, t3code-test-server: sengi-basic 10 s; ubicloud 14 to 17 s; sengi-premium 9 to 10 s; blacksmith 6 to 8 s; namespace 10 to 16 s; github 2 s. Median cost per job, t3code-test-server: sengi-basic 2/4/8 vCPU $0.004/$0.006/$0.012; ubicloud 2/4/8 vCPU $0.005/$0.0075/$0.015; sengi-premium 2/4/8 vCPU $0.009/$0.018/$0.036; blacksmith 2/4/8 vCPU $0.012/$0.032/$0.048; namespace 2/4/8 vCPU $0.015/$0.03/$0.036; github 2 vCPU $0.03. Added on 22 December 2026: the logs show the Ubicloud runs were on Premium machines. The Ubicloud costs above are at the Standard rate; at the Premium rate they are $0.008/$0.012/$0.024. We have not confirmed which applied to our account. The Namespace runs were on machines with 4, 8 and 16 GB at 2, 4 and 8 vCPU, half the memory of the others.",
       "links": [
         {
           "label": "Raw runs",
@@ -139,7 +240,7 @@
     {
       "date": "2026-11-23",
       "kind": "run",
-      "summary": "Run of 23 November 2026: 6 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, every run passed. Sengi was measured again from a standard paid account (run 20261123T2223), after its 19 November figures were found to come from an account Sengi schedules behind its customers; the other options ran the same evening (run 20261123T2256). Not measured this run: depot (its trial on our account had ended and its jobs did not run; its 19 November figures stay in that day's run file), warpbuild, aws-on-demand and aws-spot (as before). On Ubicloud, the setup and cache download steps took about four minutes of each job in this run. Median queued to running: sengi-basic 10 to 11 s and sengi-premium 10 to 11 s at 2/4/8 vCPU; github 2 s; blacksmith 6 to 7 s; namespace 10 to 11 s; ubicloud 14 to 17 s. Median cost per job, t3code-test-server: github 2 vCPU $0.036; sengi-basic 2/4/8 vCPU $0.004/$0.006/$0.012; sengi-premium 2/4/8 vCPU $0.009/$0.018/$0.036; ubicloud 2/4/8 vCPU $0.01125/$0.02/$0.04; blacksmith 2/4/8 vCPU $0.016/$0.024/$0.048; namespace 2/4/8 vCPU $0.012/$0.024/$0.036. Ranking rule: when two options tie on both cost and median queue, the shorter median job time now decides; before, the rule did not cover that case.",
+      "summary": "Run of 23 November 2026: 6 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, every run passed. Sengi was measured again from a standard paid account (run 20261123T2223), after its 19 November figures were found to come from an account Sengi schedules behind its customers; the other options ran the same evening (run 20261123T2256). Not measured this run: depot (its trial on our account had ended and its jobs did not run; its 19 November figures stay in that day's run file), warpbuild, aws-on-demand and aws-spot (as before). On Ubicloud, the setup and cache download steps took about four minutes of each job in this run. Median queued to running: sengi-basic 10 to 11 s and sengi-premium 10 to 11 s at 2/4/8 vCPU; github 2 s; blacksmith 6 to 7 s; namespace 10 to 11 s; ubicloud 14 to 17 s. Median cost per job, t3code-test-server: github 2 vCPU $0.036; sengi-basic 2/4/8 vCPU $0.004/$0.006/$0.012; sengi-premium 2/4/8 vCPU $0.009/$0.018/$0.036; ubicloud 2/4/8 vCPU $0.01125/$0.02/$0.04; blacksmith 2/4/8 vCPU $0.016/$0.024/$0.048; namespace 2/4/8 vCPU $0.012/$0.024/$0.036. Ranking rule: when two options tie on both cost and median queue, the shorter median job time now decides; before, the rule did not cover that case. Added on 22 December 2026: the logs show the Ubicloud runs were on Premium machines. The Ubicloud costs above are at the Standard rate; at the Premium rate they are $0.018/$0.032/$0.064. We have not confirmed which applied to our account. The Namespace runs were on machines with 4, 8 and 16 GB at 2, 4 and 8 vCPU, half the memory of the others.",
       "links": [
         {
           "label": "Raw runs, Sengi",
@@ -169,12 +270,8 @@
     {
       "date": "2026-11-23",
       "kind": "correction",
-      "summary": "compiler.dev's price was corrected to $0.003, $0.006 and $0.012 a minute at 2, 4 and 8 vCPU, as its pricing page lists today. It had been $0.002, $0.004 and $0.008; organizations created before 4 November 2026 keep those.",
+      "summary": "One runner's price was corrected to $0.003, $0.006 and $0.012 a minute at 2, 4 and 8 vCPU, as its pricing page listed that day. It had been $0.002, $0.004 and $0.008. We no longer list that runner.",
       "links": [
-        {
-          "label": "compiler.dev pricing",
-          "url": "https://compiler.dev/pricing"
-        },
         {
           "label": "Runner pricing",
           "url": "/github-actions-runner-pricing/"
@@ -248,7 +345,7 @@
     {
       "date": "2026-11-19",
       "kind": "run",
-      "summary": "Monthly full run 20261119T1811: 7 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, depot, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, published as measured. Not measured this run: aws-on-demand (no AWS account yet), aws-spot (no AWS account yet), warpbuild (WarpBuild disabled every runner label on our account on 2026-11-18 (dashboard shows all 49 labels Disabled, no reason); back in once its support re-enables them and a probe passes). Median cost per job, t3code-test-server: github 2 vCPU $0.03; sengi-basic 2/4/8 vCPU $0.007/$0.01/$0.016; sengi-premium 2/4/8 vCPU $0.012/$0.018/$0.036; ubicloud 2/4/8 vCPU $0.005/$0.01/$0.015; blacksmith 2/4/8 vCPU $0.016/$0.024/$0.048; depot 2/4/8 vCPU $0.0151/$0.0372/$0.0752; namespace 2/4/8 vCPU $0.012/$0.024/$0.048.",
+      "summary": "Monthly full run 20261119T1811: 7 options (github, sengi-basic, sengi-premium, ubicloud, blacksmith, depot, namespace) measured on the same 2 jobs and commits on one day, 5 runs per cell, published as measured. Not measured this run: aws-on-demand (no AWS account yet), aws-spot (no AWS account yet), warpbuild (WarpBuild disabled every runner label on our account on 2026-11-18 (dashboard shows all 49 labels Disabled, no reason); back in once its support re-enables them and a probe passes). Median cost per job, t3code-test-server: github 2 vCPU $0.03; sengi-basic 2/4/8 vCPU $0.007/$0.01/$0.016; sengi-premium 2/4/8 vCPU $0.012/$0.018/$0.036; ubicloud 2/4/8 vCPU $0.005/$0.01/$0.015; blacksmith 2/4/8 vCPU $0.016/$0.024/$0.048; depot 2/4/8 vCPU $0.0151/$0.0372/$0.0752; namespace 2/4/8 vCPU $0.012/$0.024/$0.048. Added on 22 December 2026: the logs show the Ubicloud runs were on Premium machines. The Ubicloud costs above are at the Standard rate; at the Premium rate they are $0.008/$0.016/$0.024. We have not confirmed which applied to our account. At the Standard rate Ubicloud had the lowest cost of this run at 2 and 8 vCPU; at the Premium rate Sengi Basic did. The Namespace runs were on machines with 4, 8 and 16 GB at 2, 4 and 8 vCPU, half the memory of the others.",
       "links": [
         {
           "label": "Raw runs",
