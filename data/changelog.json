@@ -8,9 +8,9 @@
   "entries": [
     {
       "id": "price-reread",
-      "date": "2026-12-23",
+      "date": "2026-12-24",
       "kind": "site",
-      "summary": "Prices re-read on 23 December 2026: 22 of 27 confirmed against the vendor's own published price. A price that could not be confirmed keeps its earlier read date.",
+      "summary": "Prices re-read on 24 December 2026: 19 of 27 confirmed against the vendor's own published price. A price that could not be confirmed keeps its earlier read date.",
       "links": [
         {
           "label": "Runner pricing",

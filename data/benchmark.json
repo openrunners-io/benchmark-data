@@ -22,7 +22,7 @@
         "boot_billed": false
       },
       "source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "measured",
       "memory_gb": {
         "2": 8,
@@ -488,7 +488,7 @@
         "boot_billed": false
       },
       "source": "https://www.ubicloud.com/docs/about/pricing",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "see ubicloud-on-premium",
       "memory_gb": {
         "2": 8,
@@ -578,7 +578,7 @@
         "boot_billed": false
       },
       "source": "https://www.ubicloud.com/docs/about/pricing",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "see ubicloud-on-premium",
       "memory_gb": {
         "2": 8,
@@ -672,7 +672,7 @@
         "boot_billed": false
       },
       "source": "https://www.blacksmith.sh/pricing",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "measured",
       "memory_gb": {
         "2": 8,
@@ -913,7 +913,7 @@
         "grace_seconds": 15
       },
       "source": "https://namespace.so/pricing",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "memory_gb": {
         "2": 8,
@@ -1014,7 +1014,7 @@
         "grace_seconds": 15
       },
       "source": "https://namespace.so/pricing",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "measured",
       "monthly": {
         "plans": [
@@ -1214,7 +1214,7 @@
         "boot_billed": false
       },
       "source": "https://depot.dev/docs/github-actions/runner-types",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "memory_gb": {
         "2": 8,
@@ -1314,7 +1314,7 @@
         "boot_billed": false
       },
       "source": "https://starsling.dev/pricing",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "memory_gb": {
         "2": 8,
@@ -1387,7 +1387,7 @@
         "boot_billed": false
       },
       "source": "https://avrea.com/pricing",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "memory_gb": {
         "2": 8,
@@ -1481,7 +1481,7 @@
         "boot_billed": false
       },
       "source": "https://luxor.ai/products/runners",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "monthly": {
         "one_time_credit": "$100, with a card on file",
@@ -1561,7 +1561,7 @@
         "boot_billed": false
       },
       "source": "https://buildpulse.io/pricing",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "monthly": {
         "free_minutes": 3000,
@@ -1644,7 +1644,7 @@
         "boot_billed": false
       },
       "source": "https://machine.dev/pricing/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "monthly": {
         "unknown": [
@@ -1728,7 +1728,7 @@
         "boot_billed": false
       },
       "source": "https://machine.dev/pricing/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "vendor": "machine.dev",
       "interruptible": true,
@@ -1798,7 +1798,7 @@
         "boot_billed": true
       },
       "source": "https://docs.boat.dev/ci",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "monthly": {
         "plans": [
@@ -1932,7 +1932,7 @@
         "boot_billed": false
       },
       "source": "https://blinkvm.dev/pricing/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "interruptible": true,
       "monthly": {
@@ -2157,7 +2157,7 @@
         "boot_billed": true
       },
       "source": "https://docs.run.cloud/ci/actions-runners",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "monthly": {
         "floor": true,
@@ -2428,7 +2428,7 @@
         "boot_billed": true
       },
       "source": "https://aws.amazon.com/codebuild/pricing/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "monthly": {
         "free_minutes": 100,
@@ -2486,7 +2486,7 @@
         "boot_billed": true
       },
       "source": "https://aws.amazon.com/ec2/pricing/on-demand/",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "memory_gb": {
         "2": 8,
@@ -2613,7 +2613,7 @@
         "boot_billed": true
       },
       "source": "https://www.hetzner.com/cloud/general-purpose",
-      "checked": "2026-12-23",
+      "checked": "2026-12-24",
       "measured_status": "awaiting measurement",
       "memory_gb": {
         "2": 8,
